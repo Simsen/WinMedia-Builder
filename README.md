@@ -125,23 +125,14 @@ The original Windows ISO or WIM is **never modified**.
 
 ---
 
-## Screenshots
-
-Coming soon.
-
----
-
 ## Roadmap
 
 - [ ] Drag & Drop support
-- [ ] Automatic ADK download
+- [ ] CLI Support
 - [ ] Driver injection
 - [ ] Unattend.xml support
 - [ ] Language pack integration
 - [ ] Offline Windows Updates
-- [ ] Secure Boot verification
-- [ ] Command-line version
-- [ ] Portable edition
 
 ---
 
