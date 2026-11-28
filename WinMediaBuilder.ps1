@@ -414,6 +414,14 @@ $Engine = {
             return $true
         }
 
+        # Swapping the ADK's DISM while an image is mounted breaks that mount: the new DISM
+        # cannot commit or discard an image the old one mounted (it loops on 0xc144012f).
+        $mountedImages = @()
+        try { $mountedImages = @(Get-WindowsImage -Mounted -ErrorAction Stop) } catch { }
+        if ($mountedImages.Count) {
+            throw ("A Windows image is mounted at {0}. Installing the ADK now would replace DISM in the middle of that job. Let it finish (or run 'dism /Cleanup-Mountpoints'), then try again." -f (($mountedImages | ForEach-Object { $_.Path }) -join ', '))
+        }
+
         $winget = Get-Command winget.exe -ErrorAction SilentlyContinue
         if ($winget) {
             Write-WimLog 'Installing Windows ADK Deployment Tools with winget (only the essential feature).' -Level Info
